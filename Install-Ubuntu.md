@@ -2,8 +2,46 @@
 
 * The original install used an `apt` repository hosted on `grey.colorado.edu` -- this may be available but the server is not guaranteed to remain up.
 
-* Newer releases just have `apt` files available for download through the github Releases: Navigate to the relevant release on the main repository page, under Releases (standard numerical ordering -- latest version is highest): https://github.com/emer/cemer/releases/
+* Newer releases just have `apt` `.deb` files available for download through the github Releases: Navigate to the relevant release on the main repository page, under Releases (standard numerical ordering -- latest version is highest): https://github.com/emer/cemer/releases/
 
+## Manual .deb install Step 1: Update and get dependencies
+
+First, become root:
+```bash
+$ sudo su
+```
+
+And install aptitude:
+```bash
+$ apt -y install aptitude
+```
+
+And update your system:
+```bash
+aptitude update -y
+```
+
+And install upgrades:
+```bash
+aptitude upgrade -y
+```
+
+Next, install libraries:
+```bash
+$ aptitude install -y qt5-default qttools5-dev libqt5webkit5-dev qtlocation5-dev libqt5designer5 qtdeclarative5-dev libqt5sensors5-dev qtmultimedia5-dev libqt5svg5-dev libcoin80-dev cmake g++ libreadline6-dev libgsl0-dev zlib1g-dev libpng12-dev libjpeg-dev libncurses5-dev libsvn-dev libsndfile1-dev mercurial python-pip subversion devscripts csh pkg-config libode-dev
+```
+
+Then install the quarter .deb package downloaded from release:
+
+```bash
+$ sudo dpkg -i libquarter0_1.0-*ubuntu1_*.deb
+```
+
+Then install the emergent .deb package downloaded from release:
+
+```bash
+$ sudo dpkg -i emergent_*.deb
+````
 
 # Troubleshooting and extra steps
 
