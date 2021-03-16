@@ -118,19 +118,28 @@ The problem and fix (if you have previously run emergent on the machine) is desc
 
 Got this again (10/2019) after doing a brew upgrade and finally just added a FindCCD.cmake script -- hopefully it doesn't screw up builds where it isn't found. If you get this, svn up to latest source and reconfigure and it should find libccd and everything should be ok..
 
-emergent.app Bundle info
+## emergent.app Bundle info
+
 When you Install Mac it automatically installs an emergent.app bundle in /Applications. The source for this bundle is in install_mac_app/emergent.app. You can also go to that directory and type, open emergent.app to run the software. If you want to create new ".app" bundles to link to different versions of emergent, you can just copy this directory (e.g., cp -av emergent.app emergent_dbg.app) and go into the directory and change the symbolic link under Contents/MacOS/emergent and the Info.plist information. There are also .app bundles in the top level that link directly into the build and build_dbg directories, for running non-installed code as a bundle instead of just as a command-line app (this gives it proper gui menu focus etc): emergent_build.app and emergent_build_dbg.app.
-ccmake and install errors
+
+## ccmake and install errors
+
 If a file that was present during the last time cmake configured itself is subsequently removed, you'll get this kind of install error:
+
+```
 CMake Error at prog_lib/cmake_install.cmake:31 (file):
   file INSTALL cannot find
   "/Users/oreilly/emergent/prog_lib/ObjectsEnv.prog".
 Call Stack (most recent call first):
   cmake_install.cmake:105 (include)
+```
+
 To fix this, in your build directory, do:
-ccmake ../
+```bash
+$ ccmake ../
+```
+
 then hit c (configure) and then g (generate) then e (exit)
-sudo make install
 
-
+then build again.
 
